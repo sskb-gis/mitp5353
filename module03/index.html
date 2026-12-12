@@ -316,7 +316,211 @@ margin:25px 0;">
 <section class="panel" id="tab4"><h2>04 · Watch & Explain</h2><p class="lead">Two short guided demonstrations, following the same design-to-implementation continuity as Module 02. These are interactive walkthroughs, not prerecorded videos.</p>
 <div class="card"><span class="pill">Demonstration A</span><h3>From a spatial question to a PostGIS query</h3><p>Scenario: identify buildings within 300 metres of any bus stop.</p><div id="demoA"></div><button class="secondary" onclick="stepDemo('A',-1)">← Previous</button> <button class="primary" onclick="stepDemo('A',1)">Next step →</button></div>
 <div class="card"><span class="pill">Demonstration B</span><h3>From a spatial query to a mapped result</h3><p>Scenario: calculate building-to-stop proximity, inspect SQL output, then visualize it in QGIS.</p><div id="demoB"></div><button class="secondary" onclick="stepDemo('B',-1)">← Previous</button> <button class="primary" onclick="stepDemo('B',1)">Next step →</button></div>
-<div class="hint">Instructor recording option: screen-record each guided demonstration in 3–5 minutes. This hub does not claim to connect to a live PostgreSQL server.</div></section>
+<!-- INTERACTIVE LAB 03.3 - START -->
+
+<div style="background:#f5faff;
+border:1px solid #d8eaf5;
+border-radius:14px;
+padding:20px;
+margin:25px 0;">
+
+  <span style="background:#247247;
+  color:#ffffff;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;">
+    INTERACTIVE LAB 03.3
+  </span>
+
+  <h3 style="color:#075ba8;margin-top:15px;">
+    🎮 Campus Accessibility Simulator
+  </h3>
+
+  <p>
+    Explore how spatial proximity queries can be used
+    to evaluate campus accessibility. Observe how
+    changing a distance threshold affects spatial
+    query results and their geographical representation.
+  </p>
+
+  <!-- LEARNING SCENARIO -->
+
+  <div style="background:#eef8f0;
+  border-left:5px solid #247247;
+  border-radius:8px;
+  padding:16px;
+  margin-bottom:20px;">
+
+    <h4 style="color:#247247;margin-top:0;">
+      🎯 Your Mission
+    </h4>
+
+    <p>
+      The campus management team wants to evaluate
+      the accessibility of campus buildings to
+      existing bus stops.
+    </p>
+
+    <p>
+      As a spatial database analyst, investigate
+      how different distance thresholds affect
+      the number of accessible buildings.
+    </p>
+
+  </div>
+
+  <p><strong>Your task:</strong></p>
+
+  <ol>
+    <li>Adjust the distance threshold using the slider.</li>
+    <li>Observe the changes in the bus stop buffers.</li>
+    <li>Identify buildings within the selected distance.</li>
+    <li>Examine the accessibility count and percentage.</li>
+    <li>Observe how the generated SQL query changes.</li>
+    <li>Complete the minimum-distance learning challenge.</li>
+  </ol>
+
+  <!-- SPATIAL CONCEPTS -->
+
+  <div style="background:#eaf5ff;
+  border-radius:8px;
+  padding:15px;
+  margin-bottom:20px;">
+
+    <strong style="color:#075ba8;">
+      📚 Spatial Concepts
+    </strong>
+
+    <ul>
+      <li>Spatial proximity analysis</li>
+      <li>Distance thresholds and buffers</li>
+      <li>ST_DWithin()</li>
+      <li>ST_Distance()</li>
+      <li>Spatial joins</li>
+      <li>Projected coordinate systems and distance units</li>
+    </ul>
+
+  </div>
+
+  <!-- EMBED ACCESSIBILITY SIMULATOR -->
+
+  <iframe
+    src="https://sskb-gis.github.io/mitp5353/module03/accessibility-simulator/"
+    title="Campus Accessibility Simulator"
+    width="100%"
+    height="1500"
+    style="border:1px solid #d8eaf5;
+    border-radius:12px;
+    display:block;"
+    loading="lazy"
+    allowfullscreen>
+  </iframe>
+
+  <!-- FULL SCREEN ACCESS -->
+
+  <p style="text-align:center;margin-top:15px;">
+
+    <a href="https://sskb-gis.github.io/mitp5353/module03/accessibility-simulator/"
+       target="_blank"
+       rel="noopener"
+       style="display:inline-block;
+       background:#075ba8;
+       color:#ffffff;
+       padding:10px 20px;
+       border-radius:8px;
+       text-decoration:none;
+       font-weight:bold;">
+
+       ↗ Open in Full Screen
+
+    </a>
+
+  </p>
+
+  <!-- LEARNING REFLECTION -->
+
+  <div style="background:#fff8e6;
+  border-left:5px solid #f2b632;
+  border-radius:8px;
+  padding:16px;
+  margin-top:20px;">
+
+    <h4 style="color:#9a6800;margin-top:0;">
+      💡 Think and Reflect
+    </h4>
+
+    <ol>
+      <li>
+        How does increasing the distance threshold
+        affect campus accessibility?
+      </li>
+
+      <li>
+        What is the difference between ST_DWithin()
+        and ST_Distance()?
+      </li>
+
+      <li>
+        Does a building located within 200 metres
+        of a bus stop necessarily have a walking
+        route of 200 metres or less? Explain.
+      </li>
+
+      <li>
+        Why is the coordinate reference system
+        important when performing distance-based
+        spatial queries?
+      </li>
+    </ol>
+
+  </div>
+
+  <!-- CONNECT TO ACTUAL DATABASE -->
+
+  <div style="background:#eef8f0;
+  border-left:5px solid #247247;
+  border-radius:8px;
+  padding:16px;
+  margin-top:15px;">
+
+    <h4 style="color:#247247;margin-top:0;">
+      🔗 Connect to Your Spatial Database
+    </h4>
+
+    <p>
+      Copy the generated SQL query and execute it
+      in pgAdmin 4 using the mitp5353_campus database.
+    </p>
+
+    <p>
+      Experiment with different distance thresholds
+      and visualise the actual query results in QGIS.
+    </p>
+
+    <p>
+      Compare the results and explain how spatial
+      proximity analysis can support campus
+      accessibility planning.
+    </p>
+
+    <p style="font-size:13px;">
+      Note: This simulator uses an illustrative
+      campus dataset and minimum straight-line
+      distances. Its results may differ from
+      those obtained using your PostgreSQL database.
+      It does not calculate actual walking routes.
+    </p>
+
+  </div>
+
+  <p style="font-size:13px;color:#718696;">
+    Formative Learning | Suggested Duration: 20–25 minutes
+  </p>
+
+</div>
+
+<!-- INTERACTIVE LAB 03.3 - END -->
 <section class="panel" id="tab5"><h2>05 · Practice</h2><p class="lead">Run the queries in PostgreSQL/PostGIS or QGIS DB Manager. The dataset below provides a small, reproducible starter environment.</p>
 <p><a class="btn" href="campusdb_module03_setup.sql" download>Download practice database SQL</a></p>
 <div class="grid"><div class="card"><h3>Level 1 · Retrieve</h3><p>List academic buildings and their floors. Sort by building name.</p><details><summary>View example SQL</summary><pre>SELECT name, floors
