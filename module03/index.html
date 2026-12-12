@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MITP5353 | Module 03 Spatial SQL</title><style>
+:root{--ink:#172f49;--blue:#1765b4;--sky:#eaf5ff;--mint:#e9f8ef;--gold:#fff3cf;--line:#dce7f0}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font:16px/1.6 system-ui,Segoe UI,sans-serif}
+header{background:linear-gradient(110deg,#122d53,#1764a6);color:white;padding:30px max(20px,calc((100vw - 1200px)/2));}
+header h1{margin:6px 0;font-size:clamp(1.7rem,3vw,2.6rem)}header p{margin:0;color:#e2f1ff}
+.shell{max-width:1200px;margin:auto;padding:20px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px}
+aside{align-self:start;position:sticky;top:12px;background:white;padding:12px;border:1px solid var(--line);border-radius:16px}
+.navbtn{display:block;width:100%;padding:11px;text-align:left;background:transparent;border:0;border-radius:9px;color:var(--ink);font-weight:650;cursor:pointer}
+.navbtn small{display:inline-block;background:#e5f1ff;color:#14518a;padding:2px 6px;border-radius:5px;margin-right:7px}
+.navbtn.active,.navbtn:hover{background:#dfefff}
+main{min-width:0}.panel{display:none;background:white;padding:clamp(18px,3vw,32px);border-radius:17px;border:1px solid var(--line);box-shadow:0 5px 20px #163b5d0b}
+.panel.active{display:block}h2{margin-top:0;font-size:1.65rem}h3{margin-top:26px}p{max-width:78ch}.lead{color:#52677b}
+.card{padding:18px;border:1px solid var(--line);border-radius:12px;background:#fbfdff;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.pill{display:inline-block;border-radius:100px;background:#e3f3ff;padding:4px 12px;font-size:.8rem;font-weight:700;color:#12538b}
+button,.btn{cursor:pointer} .primary,.btn{background:var(--blue);border:0;border-radius:9px;color:white;padding:10px 15px;text-decoration:none;display:inline-block;font-weight:650}
+.secondary{background:white;color:var(--blue);border:1px solid var(--blue);padding:9px 14px;border-radius:9px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#112a45;color:#e5f5ff;padding:18px;border-radius:10px;font:13px/1.55 Consolas,monospace}
+code{background:#edf4fb;padding:2px 5px;border-radius:4px}pre code{background:none;padding:0}
+.notegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.note{border:1px solid #d6e3f0;background:white;border-radius:10px;padding:8px;text-align:left;color:var(--ink)}
+.note img{width:100%;aspect-ratio:1111/1415;object-fit:cover;border-radius:6px}.note span{font-size:.82rem;display:block;line-height:1.4}
+dialog{border:0;border-radius:14px;padding:15px;max-width:min(92vw,900px);max-height:92vh}dialog::backdrop{background:#07192bcc}
+dialog img{display:block;max-width:100%;max-height:77vh;margin:auto;object-fit:contain}
+dialog .actions{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:12px}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+.choice{display:block;padding:9px;border:1px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer}
+textarea{width:100%;min-height:125px;border:1px solid #b9cfe2;border-radius:10px;padding:12px;font:14px/1.5 Consolas,monospace}
+input[type=checkbox]{transform:scale(1.15);margin-right:8px}.task{padding:10px;border-bottom:1px solid var(--line)}
+.hint{background:var(--gold);border-radius:10px;padding:12px}.success{background:var(--mint);padding:12px;border-radius:10px}
+footer{text-align:center;color:#63778a;padding:24px}
+@media(max-width:760px){.shell{display:block;padding:10px}aside{position:static;display:flex;overflow-x:auto;gap:5px;margin-bottom:12px}.navbtn{min-width:120px}.panel{padding:16px}}
+</style></head><body>
+<header><span class="pill">MITP5353 · Master of Computer Science (Database Technology)</span><h1>Module 03 · Spatial SQL</h1><p>Implement & Query | Interactive self-instructional learning hub</p></header>
+<div class="shell"><aside aria-label="Module navigation"><button class="navbtn" data-tab="0" onclick="openTab(0)"><small>00</small> Start Here</button><button class="navbtn" data-tab="1" onclick="openTab(1)"><small>01</small> Connect</button><button class="navbtn" data-tab="2" onclick="openTab(2)"><small>02</small> Explore</button><button class="navbtn" data-tab="3" onclick="openTab(3)"><small>03</small> Learn</button><button class="navbtn" data-tab="4" onclick="openTab(4)"><small>04</small> Watch & Explain</button><button class="navbtn" data-tab="5" onclick="openTab(5)"><small>05</small> Practice</button><button class="navbtn" data-tab="6" onclick="openTab(6)"><small>06</small> Apply</button><button class="navbtn" data-tab="7" onclick="openTab(7)"><small>07</small> Check</button><button class="navbtn" data-tab="8" onclick="openTab(8)"><small>08</small> Reflect</button></aside><main>
+<section class="panel active" id="tab0"><h2>00 · Start Here</h2><p class="lead">Welcome back. In Module 02, you designed a spatial database. In Module 03, you will ask questions about location and answer them using SQL and PostGIS.</p>
+<div class="grid"><div class="card"><h3>Learning outcomes</h3><p>Construct SQL queries that retrieve, filter, measure and relate spatial data; interpret query outputs; and justify the spatial function selected for a real-world problem.</p></div><div class="card"><h3>Tools</h3><p>PostgreSQL + PostGIS, QGIS DB Manager, and the synthetic campus dataset supplied with this package.</p></div><div class="card"><h3>Learning pattern</h3><p>Connect → Explore → Learn → Watch & Explain → Practice → Apply → Check → Reflect.</p></div></div>
+<h3>Before you begin</h3><p>Review the five tables from Module 02: <code>campus</code>, <code>building</code>, <code>bus_stop</code>, <code>road</code> and <code>parking_area</code>. The included practice database is synthetic; its coordinates are illustrative.</p>
+<div class="hint"><b>Important:</b> The lecture notes illustrate additional tables such as <code>zone</code>, <code>flood_zone</code>, <code>park</code> and <code>residential</code>. Those examples are conceptual extensions, not tables in the starter dataset.</div><p><button class="primary" onclick="openTab(1)">Begin: Connect →</button></p></section>
+<section class="panel" id="tab1"><h2>01 · Connect</h2><p class="lead">From design to inquiry: a database becomes useful when it can answer meaningful spatial questions.</p>
+<div class="card"><h3>Think first</h3><p>A student asks: “Which buildings are within 300 metres of a bus stop?” What information is needed before you write SQL?</p><label for="connectAnswer">Your initial response</label><textarea id="connectAnswer" placeholder="Identify the tables, geometry columns, relationship and distance units..."></textarea><p><button class="secondary" onclick="reveal('connectReveal')">Reveal a suggested approach</button></p><div id="connectReveal" hidden class="success">Use <b>building</b> and <b>bus_stop</b>, compare <b>geom</b> columns, use <b>ST_DWithin</b> with distance 300, and confirm both geometries use a suitable projected CRS with metre units.</div></div>
+<p>Read handwritten note <b>Page 01</b>, then proceed to explore the database.</p><button class="primary" onclick="openTab(2)">Explore the data →</button></section>
+<section class="panel" id="tab2"><h2>02 · Explore</h2><p class="lead">Inspect the database before writing spatial queries.</p>
+<details open><summary>Task A · Identify the available tables</summary><pre>SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+  AND table_type = 'BASE TABLE'
+ORDER BY table_name;</pre></details>
+<details><summary>Task B · Inspect a table's columns</summary><pre>SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_schema = 'public'
+  AND table_name = 'building'
+ORDER BY ordinal_position;</pre></details>
+<details><summary>Task C · Inspect geometry metadata</summary><pre>SELECT f_table_name, f_geometry_column, type, srid
+FROM geometry_columns
+WHERE f_table_schema = 'public'
+ORDER BY f_table_name;</pre></details>
+<details><summary>Task D · Preview records</summary><pre>SELECT building_id, name, type, floors
+FROM building
+ORDER BY building_id
+LIMIT 10;</pre></details>
+<div class="hint">In QGIS: Database → DB Manager → PostgreSQL connection → SQL Window. Execute each query, then inspect the result. To map spatial results, select a geometry column and a unique identifier.</div>
+<button class="primary" onclick="openTab(3)">Study handwritten notes →</button></section>
+<section class="panel" id="tab3"><h2>03 · Learn</h2><p class="lead">Sixteen handwritten study-note pages from your supplied Module 03 materials. Select any page to enlarge it.</p><div class="notegrid"><button class="note" onclick="showNote(1)"><img loading="lazy" src="assets/note-01.webp" alt="Handwritten note page 1"><span><b>Page 01</b> · From Design to Queries</span></button><button class="note" onclick="showNote(2)"><img loading="lazy" src="assets/note-02.webp" alt="Handwritten note page 2"><span><b>Page 02</b> · Connect and Inspect</span></button><button class="note" onclick="showNote(3)"><img loading="lazy" src="assets/note-03.webp" alt="Handwritten note page 3"><span><b>Page 03</b> · SQL Refresher</span></button><button class="note" onclick="showNote(4)"><img loading="lazy" src="assets/note-04.webp" alt="Handwritten note page 4"><span><b>Page 04</b> · Within and Contains</span></button><button class="note" onclick="showNote(5)"><img loading="lazy" src="assets/note-05.webp" alt="Handwritten note page 5"><span><b>Page 05</b> · Intersect, Touch and Overlap</span></button><button class="note" onclick="showNote(6)"><img loading="lazy" src="assets/note-06.webp" alt="Handwritten note page 6"><span><b>Page 06</b> · Distance and Proximity</span></button><button class="note" onclick="showNote(7)"><img loading="lazy" src="assets/note-07.webp" alt="Handwritten note page 7"><span><b>Page 07</b> · Geometry Measurement</span></button><button class="note" onclick="showNote(8)"><img loading="lazy" src="assets/note-08.webp" alt="Handwritten note page 8"><span><b>Page 08</b> · Question-led Analysis</span></button><button class="note" onclick="showNote(9)"><img loading="lazy" src="assets/note-09.webp" alt="Handwritten note page 9"><span><b>Page 09</b> · Spatial Joins</span></button><button class="note" onclick="showNote(10)"><img loading="lazy" src="assets/note-10.webp" alt="Handwritten note page 10"><span><b>Page 10</b> · Spatial Overlay</span></button><button class="note" onclick="showNote(11)"><img loading="lazy" src="assets/note-11.webp" alt="Handwritten note page 11"><span><b>Page 11</b> · Flood Susceptibility</span></button><button class="note" onclick="showNote(12)"><img loading="lazy" src="assets/note-12.webp" alt="Handwritten note page 12"><span><b>Page 12</b> · Service Accessibility</span></button><button class="note" onclick="showNote(13)"><img loading="lazy" src="assets/note-13.webp" alt="Handwritten note page 13"><span><b>Page 13</b> · Function Decision Guide</span></button><button class="note" onclick="showNote(14)"><img loading="lazy" src="assets/note-14.webp" alt="Handwritten note page 14"><span><b>Page 14</b> · Question to Query</span></button><button class="note" onclick="showNote(15)"><img loading="lazy" src="assets/note-15.webp" alt="Handwritten note page 15"><span><b>Page 15</b> · Real-world Challenge</span></button><button class="note" onclick="showNote(16)"><img loading="lazy" src="assets/note-16.webp" alt="Handwritten note page 16"><span><b>Page 16</b> · Review and Transition</span></button></div>
+<p class="hint">Suggested order: pages 01–03 for SQL foundations; 04–07 for spatial functions; 08–10 for analysis and joins; 11–15 for real-world applications; 16 for review.</p></section>
+<section class="panel" id="tab4"><h2>04 · Watch & Explain</h2><p class="lead">Two short guided demonstrations, following the same design-to-implementation continuity as Module 02. These are interactive walkthroughs, not prerecorded videos.</p>
+<div class="card"><span class="pill">Demonstration A</span><h3>From a spatial question to a PostGIS query</h3><p>Scenario: identify buildings within 300 metres of any bus stop.</p><div id="demoA"></div><button class="secondary" onclick="stepDemo('A',-1)">← Previous</button> <button class="primary" onclick="stepDemo('A',1)">Next step →</button></div>
+<div class="card"><span class="pill">Demonstration B</span><h3>From a spatial query to a mapped result</h3><p>Scenario: calculate building-to-stop proximity, inspect SQL output, then visualize it in QGIS.</p><div id="demoB"></div><button class="secondary" onclick="stepDemo('B',-1)">← Previous</button> <button class="primary" onclick="stepDemo('B',1)">Next step →</button></div>
+<div class="hint">Instructor recording option: screen-record each guided demonstration in 3–5 minutes. This hub does not claim to connect to a live PostgreSQL server.</div></section>
+<section class="panel" id="tab5"><h2>05 · Practice</h2><p class="lead">Run the queries in PostgreSQL/PostGIS or QGIS DB Manager. The dataset below provides a small, reproducible starter environment.</p>
+<p><a class="btn" href="campusdb_module03_setup.sql" download>Download practice database SQL</a></p>
+<div class="grid"><div class="card"><h3>Level 1 · Retrieve</h3><p>List academic buildings and their floors. Sort by building name.</p><details><summary>View example SQL</summary><pre>SELECT name, floors
+FROM building
+WHERE type = 'Academic'
+ORDER BY name;</pre></details></div>
+<div class="card"><h3>Level 2 · Relate</h3><p>Find buildings within 300 metres of a bus stop.</p><details><summary>View example SQL</summary><pre>SELECT DISTINCT b.building_id, b.name
+FROM building b
+JOIN bus_stop s
+ ON ST_DWithin(b.geom, s.geom, 300)
+ORDER BY b.name;</pre></details></div>
+<div class="card"><h3>Level 3 · Measure</h3><p>Calculate building footprint area in square metres.</p><details><summary>View example SQL</summary><pre>SELECT name,
+ ROUND(ST_Area(geom)::numeric, 2) AS area_m2
+FROM building
+ORDER BY area_m2 DESC;</pre></details></div>
+<div class="card"><h3>Level 4 · Nearest</h3><p>Find the nearest bus stop for each building.</p><details><summary>View example SQL</summary><pre>SELECT b.name, s.name AS nearest_stop,
+ ROUND(ST_Distance(b.geom,s.geom)::numeric,1) AS distance_m
+FROM building b
+CROSS JOIN LATERAL (
+ SELECT name, geom FROM bus_stop
+ ORDER BY b.geom &lt;-&gt; geom LIMIT 1
+) s
+ORDER BY b.name;</pre></details></div></div>
+<h3>Evidence of completion</h3><p>Save SQL queries, screenshots of results, and one QGIS map. Explain the meaning of each query rather than submitting code alone.</p></section>
+<section class="panel" id="tab6"><h2>06 · Apply</h2><p class="lead">Choose a problem, identify the relevant spatial relationship, then construct and interpret a query.</p>
+<div class="grid"><div class="card"><h3>Case 1 · Flood exposure</h3><p>Which clinics are within 1 km of a flood-susceptible polygon?</p><p><b>Focus:</b> <code>ST_DWithin</code> and facility attributes.</p></div><div class="card"><h3>Case 2 · Land-use planning</h3><p>What is the area of commercial land overlapping a 500 m river buffer?</p><p><b>Focus:</b> <code>ST_Intersection</code>, <code>ST_Area</code>, <code>SUM</code>.</p></div><div class="card"><h3>Case 3 · Community facilities</h3><p>Which schools are within 500 m of a bus stop, and which stop is nearest?</p><p><b>Focus:</b> proximity and nearest-neighbour logic.</p></div><div class="card"><h3>Case 4 · Coastal recreation</h3><p>How many recreation parks are within 1 km of the coastline, and what is their total area?</p><p><b>Focus:</b> <code>ST_DWithin</code>, <code>COUNT</code>, <code>ST_Area</code>.</p></div></div>
+<div class="hint">These four cases follow handwritten Page 15. They require additional spatial tables and data beyond the five-table starter campus database. Treat them as extension scenarios unless your instructor supplies the corresponding datasets.</div>
+<h3>Your query design canvas</h3><label>1. Spatial question</label><textarea id="applyQuestion" placeholder="Write the real-world question..."></textarea><label>2. Tables, attributes, geometries and function</label><textarea id="applyDesign" placeholder="Identify the datasets and explain your choice..."></textarea><label>3. SQL query and interpretation</label><textarea id="applySQL" placeholder="SELECT ..."></textarea><p><button class="secondary" onclick="copyWork()">Copy my response</button></p></section>
+<section class="panel" id="tab7"><h2>07 · Check</h2><p class="lead">Five formative questions. Choose one answer for each and submit for immediate feedback.</p><div id="quiz"></div><p><button class="primary" onclick="gradeQuiz()">Check my answers</button> <button class="secondary" onclick="resetQuiz()">Try again</button></p><div id="quizResult" role="status"></div></section>
+<section class="panel" id="tab8"><h2>08 · Reflect</h2><p class="lead">Reflect on what you can now do, and prepare for Module 04 — Performance & Integration.</p>
+<div class="card"><h3>Completion checklist</h3><div id="checklist"></div></div>
+<div class="card"><h3>Exit ticket</h3><p>Which spatial SQL function is most useful for your research or professional work? Explain your choice and identify one limitation or assumption.</p><textarea id="reflection" placeholder="I would use ... because ... One assumption is ..."></textarea><p><button class="secondary" onclick="copyReflection()">Copy reflection</button></p></div>
+<div class="success"><b>Next:</b> Module 04 — Performance & Integration. Explore spatial indexes, query optimisation and integration of spatial data with larger systems.</div></section>
+</main></div><dialog id="viewer"><div class="actions"><strong id="noteTitle">Handwritten note</strong><button class="secondary" onclick="document.getElementById('viewer').close()">Close ×</button></div><img id="noteLarge" alt="Enlarged handwritten study note"><div class="actions"><button class="secondary" onclick="shiftNote(-1)">← Previous</button><button class="secondary" onclick="shiftNote(1)">Next →</button></div></dialog>
+<footer>MITP5353 Spatial Database · Module 03 · Self-instructional HTML5 package</footer>
+<script>
+const titles=["From Design to Queries", "Connect and Inspect", "SQL Refresher", "Within and Contains", "Intersect, Touch and Overlap", "Distance and Proximity", "Geometry Measurement", "Question-led Analysis", "Spatial Joins", "Spatial Overlay", "Flood Susceptibility", "Service Accessibility", "Function Decision Guide", "Question to Query", "Real-world Challenge", "Review and Transition"];
+function openTab(i){document.querySelectorAll('.panel').forEach((e,j)=>e.classList.toggle('active',j===i));document.querySelectorAll('.navbtn').forEach((e,j)=>e.classList.toggle('active',j===i));window.scrollTo({top:0,behavior:'smooth'});}
+let noteIndex=1;function showNote(i){noteIndex=i;document.getElementById('noteLarge').src='assets/note-'+String(i).padStart(2,'0')+'.webp';document.getElementById('noteTitle').textContent='Page '+i+' · '+titles[i-1];document.getElementById('viewer').showModal();}
+function shiftNote(n){showNote(Math.max(1,Math.min(16,noteIndex+n)));}
+function reveal(id){document.getElementById(id).hidden=false;}
+const demos={
+A:[
+['1 · Ask the question','Which buildings are within 300 metres of a bus stop? Start with the spatial question, not the function.'],
+['2 · Identify features','Use the building and bus_stop tables. Both have a geom column.'],
+['3 · Choose the relationship','The question asks whether geometries are within a specified distance. Choose ST_DWithin.'],
+['4 · Construct SQL',`SELECT DISTINCT b.building_id, b.name
+FROM building b
+JOIN bus_stop s
+  ON ST_DWithin(b.geom, s.geom, 300)
+ORDER BY b.name;`],
+['5 · Interpret','Each returned building is no more than 300 metres from at least one bus stop. DISTINCT prevents duplicate buildings when several stops are nearby.']
+],
+B:[
+['1 · Verify geometry','Inspect geometry_columns. Ensure the geometries are in a projected CRS with metre units, such as EPSG:3375.'],
+['2 · Measure distance',`SELECT b.name, s.name AS stop_name,
+ROUND(ST_Distance(b.geom,s.geom)::numeric,1) AS distance_m
+FROM building b, bus_stop s
+WHERE ST_DWithin(b.geom,s.geom,300);`],
+['3 · Execute in QGIS','Open QGIS → Database → DB Manager → PostgreSQL → SQL Window. Paste the query and execute. This is a guide, not a live connection.'],
+['4 · Map the result','To map results, also SELECT a unique feature ID and a geometry column (for example b.geom), then use Load as New Layer.'],
+['5 · Explain the result','Check returned names, geometry positions and distance values. Explain whether the distance measures building polygons to bus-stop points or centroids.']
+]};
+const dIndex={A:0,B:0};
+function stepDemo(which,delta){dIndex[which]=Math.max(0,Math.min(demos[which].length-1,dIndex[which]+delta));renderDemo(which);}
+function renderDemo(which){const [title,body]=demos[which][dIndex[which]];document.getElementById('demo'+which).innerHTML='<div class="card" style="background:#eaf5ff"><b>'+title+'</b><pre style="background:white;color:#18344c;border:1px solid #cbdceb">'+body.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</pre><small>Step '+(dIndex[which]+1)+' of '+demos[which].length+'</small></div>';}
+renderDemo('A');renderDemo('B');
+const questions=[
+{q:'Which function checks whether a building is within 300 metres of a bus stop?',a:['ST_Area','ST_DWithin','ST_Length'],correct:1,why:'ST_DWithin tests whether two geometries are within a specified distance.'},
+{q:'Which statement about ST_Within(A,B) is correct?',a:['A is completely within B','A and B are exactly 300 m apart','A must be a point'],correct:0,why:'ST_Within checks spatial containment; boundaries require careful interpretation.'},
+{q:'Which function calculates the area of a building footprint?',a:['ST_Area','ST_Distance','ST_Touches'],correct:0,why:'ST_Area returns area in squared coordinate units for projected geometry.'},
+{q:'Which SQL clause filters groups after GROUP BY?',a:['ORDER BY','HAVING','LIMIT'],correct:1,why:'HAVING filters aggregated groups, whereas WHERE filters rows before aggregation.'},
+{q:'Why is a suitable projected CRS important for a 300 m distance query?',a:['It ensures units are suitable for metre-based distance','It creates a primary key','It automatically fixes invalid geometries'],correct:0,why:'Geometry distance functions use coordinate-system units; check the CRS and units.'}
+];
+function renderQuiz(){document.getElementById('quiz').innerHTML=questions.map((q,i)=>'<fieldset class="card"><legend><b>'+(i+1)+'. '+q.q+'</b></legend>'+q.a.map((a,j)=>'<label class="choice"><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label>').join('')+'</fieldset>').join('');}
+function gradeQuiz(){let score=0;let out=[];questions.forEach((q,i)=>{let el=document.querySelector('input[name=q'+i+']:checked');if(el&&Number(el.value)===q.correct)score++;else out.push('Question '+(i+1)+': '+q.why)});document.getElementById('quizResult').innerHTML='<div class="card '+(score===5?'success':'hint')+'"><b>Score: '+score+'/5</b><p>'+out.join('<br>')+'</p></div>';}
+function resetQuiz(){renderQuiz();document.getElementById('quizResult').innerHTML='';}
+renderQuiz();
+const tasks=['Review the 16 handwritten pages','Complete Demonstrations A and B','Run at least three SQL queries','Visualise a spatial result in QGIS','Complete the formative quiz','Write the exit reflection'];
+document.getElementById('checklist').innerHTML=tasks.map((x,i)=>'<label class="task" style="display:block"><input type="checkbox" id="done'+i+'"> '+x+'</label>').join('');
+function copyWork(){const s=['Question:',document.getElementById('applyQuestion').value,'Design:',document.getElementById('applyDesign').value,'SQL and interpretation:',document.getElementById('applySQL').value].join('\n');navigator.clipboard?.writeText(s).then(()=>alert('Response copied.')).catch(()=>prompt('Copy your response:',s));}
+function copyReflection(){const s=document.getElementById('reflection').value;navigator.clipboard?.writeText(s).then(()=>alert('Reflection copied.')).catch(()=>prompt('Copy:',s));}
+</script></body></html>
