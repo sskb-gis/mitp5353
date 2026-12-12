@@ -545,6 +545,221 @@ CROSS JOIN LATERAL (
  ORDER BY b.geom &lt;-&gt; geom LIMIT 1
 ) s
 ORDER BY b.name;</pre></details></div></div>
+
+<!-- INTERACTIVE LAB 03.4 - START -->
+
+<div style="background:#f5faff;
+border:1px solid #d8eaf5;
+border-radius:14px;
+padding:20px;
+margin:25px 0;">
+
+  <span style="background:#247247;
+  color:#ffffff;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;">
+    INTERACTIVE LAB 03.4
+  </span>
+
+  <h3 style="color:#075ba8;margin-top:15px;">
+    🎮 Spatial SQL Debugger
+  </h3>
+
+  <p>
+    Develop your spatial database troubleshooting
+    skills by identifying, diagnosing and correcting
+    errors in spatial SQL queries.
+  </p>
+
+  <!-- LEARNING SCENARIO -->
+
+  <div style="background:#eef8f0;
+  border-left:5px solid #247247;
+  border-radius:8px;
+  padding:16px;
+  margin-bottom:20px;">
+
+    <h4 style="color:#247247;margin-top:0;">
+      🎯 Your Mission
+    </h4>
+
+    <p>
+      You are a spatial database analyst responsible
+      for reviewing SQL queries developed for a
+      campus spatial information system.
+    </p>
+
+    <p>
+      Several queries contain syntax, logical and
+      spatial errors. Your responsibility is to
+      diagnose and correct these errors before
+      the queries are deployed.
+    </p>
+
+  </div>
+
+  <p><strong>Your task:</strong></p>
+
+  <ol>
+    <li>Read the spatial problem carefully.</li>
+    <li>Examine the faulty SQL statement.</li>
+    <li>Identify the cause of the error.</li>
+    <li>Select the appropriate SQL correction.</li>
+    <li>Validate your solution and review the feedback.</li>
+    <li>Complete all five debugging challenges.</li>
+    <li>Download your corrected SQL statements.</li>
+  </ol>
+
+  <!-- DEBUGGING CHALLENGES -->
+
+  <div style="background:#eaf5ff;
+  border-radius:8px;
+  padding:15px;
+  margin-bottom:20px;">
+
+    <strong style="color:#075ba8;">
+      🏆 Debugging Challenges
+    </strong>
+
+    <ul>
+      <li>Level 1: Incorrect spatial predicate</li>
+      <li>Level 2: Incorrect function parameters</li>
+      <li>Level 3: Incorrect measurement function</li>
+      <li>Level 4: Missing aggregation clause</li>
+      <li>Level 5: Incorrect CRS and distance units</li>
+    </ul>
+
+  </div>
+
+  <!-- EMBED SQL DEBUGGER -->
+
+  <iframe
+    src="https://sskb-gis.github.io/mitp5353/module03/sql-debugger/"
+    title="Spatial SQL Debugger"
+    width="100%"
+    height="1400"
+    style="border:1px solid #d8eaf5;
+    border-radius:12px;
+    display:block;"
+    loading="lazy"
+    allowfullscreen>
+  </iframe>
+
+  <!-- FULL SCREEN ACCESS -->
+
+  <p style="text-align:center;margin-top:15px;">
+
+    <a href="https://sskb-gis.github.io/mitp5353/module03/sql-debugger/"
+       target="_blank"
+       rel="noopener"
+       style="display:inline-block;
+       background:#075ba8;
+       color:#ffffff;
+       padding:10px 20px;
+       border-radius:8px;
+       text-decoration:none;
+       font-weight:bold;">
+
+       ↗ Open in Full Screen
+
+    </a>
+
+  </p>
+
+  <!-- LEARNING REFLECTION -->
+
+  <div style="background:#fff8e6;
+  border-left:5px solid #f2b632;
+  border-radius:8px;
+  padding:16px;
+  margin-top:20px;">
+
+    <h4 style="color:#9a6800;margin-top:0;">
+      💡 Think and Reflect
+    </h4>
+
+    <ol>
+      <li>
+        What is the difference between an SQL syntax
+        error and a spatial logic error?
+      </li>
+
+      <li>
+        Can a spatial SQL query execute successfully
+        but produce incorrect geographical results?
+        Explain with an example.
+      </li>
+
+      <li>
+        Why is it important to verify geometry types
+        and coordinate reference systems before
+        executing spatial queries?
+      </li>
+
+      <li>
+        How can you validate spatial query results
+        using QGIS?
+      </li>
+    </ol>
+
+  </div>
+
+  <!-- CONNECT TO ACTUAL DATABASE -->
+
+  <div style="background:#eef8f0;
+  border-left:5px solid #247247;
+  border-radius:8px;
+  padding:16px;
+  margin-top:15px;">
+
+    <h4 style="color:#247247;margin-top:0;">
+      🔗 Connect to Your Spatial Database
+    </h4>
+
+    <p>
+      Download your corrected SQL statements after
+      completing all five debugging challenges.
+    </p>
+
+    <p>
+      Execute the applicable queries in pgAdmin 4
+      using the mitp5353_campus database.
+    </p>
+
+    <p>
+      Inspect the query results and visualise the
+      relevant spatial features in QGIS.
+    </p>
+
+    <p>
+      Explain how you verified that the corrected
+      queries produced meaningful spatial results.
+    </p>
+
+    <p style="font-size:13px;">
+      Note: Level 5 uses a hypothetical EPSG:4326
+      dataset. The supplied campus database already
+      uses EPSG:3375. Check the CRS before applying
+      any coordinate transformation.
+    </p>
+
+    <p style="font-size:13px;">
+      This activity validates predefined learning
+      responses and does not execute SQL against
+      a live PostgreSQL database.
+    </p>
+
+  </div>
+
+  <p style="font-size:13px;color:#718696;">
+    Formative Learning | Suggested Duration: 25–30 minutes
+  </p>
+
+</div>
+
+<!-- INTERACTIVE LAB 03.4 - END -->  
 <h3>Evidence of completion</h3><p>Save SQL queries, screenshots of results, and one QGIS map. Explain the meaning of each query rather than submitting code alone.</p></section>
 <section class="panel" id="tab6"><h2>06 · Apply</h2><p class="lead">Choose a problem, identify the relevant spatial relationship, then construct and interpret a query.</p>
 <div class="grid"><div class="card"><h3>Case 1 · Flood exposure</h3><p>Which clinics are within 1 km of a flood-susceptible polygon?</p><p><b>Focus:</b> <code>ST_DWithin</code> and facility attributes.</p></div><div class="card"><h3>Case 2 · Land-use planning</h3><p>What is the area of commercial land overlapping a 500 m river buffer?</p><p><b>Focus:</b> <code>ST_Intersection</code>, <code>ST_Area</code>, <code>SUM</code>.</p></div><div class="card"><h3>Case 3 · Community facilities</h3><p>Which schools are within 500 m of a bus stop, and which stop is nearest?</p><p><b>Focus:</b> proximity and nearest-neighbour logic.</p></div><div class="card"><h3>Case 4 · Coastal recreation</h3><p>How many recreation parks are within 1 km of the coastline, and what is their total area?</p><p><b>Focus:</b> <code>ST_DWithin</code>, <code>COUNT</code>, <code>ST_Area</code>.</p></div></div>
