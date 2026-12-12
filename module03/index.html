@@ -61,6 +61,104 @@ FROM building
 ORDER BY building_id
 LIMIT 10;</pre></details>
 <div class="hint">In QGIS: Database → DB Manager → PostgreSQL connection → SQL Window. Execute each query, then inspect the result. To map spatial results, select a geometry column and a unique identifier.</div>
+<!-- INTERACTIVE LAB 03.1 - START -->
+
+<div style="background:#f5faff;
+border:1px solid #d8eaf5;
+border-radius:14px;
+padding:20px;
+margin:25px 0;">
+
+  <span style="background:#247247;
+  color:#ffffff;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;">
+    INTERACTIVE LAB 03.1
+  </span>
+
+  <h3 style="color:#075ba8;margin-top:15px;">
+    🎮 Spatial Relationship Playground
+  </h3>
+
+  <p>
+    Explore spatial relationships by manipulating
+    geometries and observing how spatial predicates
+    return TRUE or FALSE.
+  </p>
+
+  <p><strong>Your task:</strong></p>
+
+  <ol>
+    <li>Move Polygon B to different positions.</li>
+    <li>Experiment with different spatial relationships.</li>
+    <li>Observe the spatial predicate results.</li>
+    <li>Complete the learning challenge.</li>
+  </ol>
+
+  <!-- EMBED INTERACTIVE APPLICATION -->
+
+  <iframe
+    src="https://sskb-gis.github.io/mitp5353/module03/spatial-playground/"
+    title="Spatial Relationship Playground"
+    width="100%"
+    height="1100"
+    style="border:1px solid #d8eaf5;
+    border-radius:12px;
+    display:block;"
+    loading="lazy"
+    allowfullscreen>
+  </iframe>
+
+  <p style="text-align:center;margin-top:15px;">
+    <a href="https://sskb-gis.github.io/mitp5353/module03/spatial-playground/"
+       target="_blank"
+       rel="noopener"
+       style="display:inline-block;
+       background:#075ba8;
+       color:#ffffff;
+       padding:10px 20px;
+       border-radius:8px;
+       text-decoration:none;
+       font-weight:bold;">
+       ↗ Open in Full Screen
+    </a>
+  </p>
+
+  <!-- LEARNING CHALLENGE -->
+
+  <div style="background:#fff8e6;
+  border-left:5px solid #f2b632;
+  border-radius:8px;
+  padding:16px;
+  margin-top:20px;">
+
+    <h4 style="color:#9a6800;margin-top:0;">
+      💡 Think and Reflect
+    </h4>
+
+    <p>
+      Can you position Polygon B so that
+      <strong>ST_Intersects</strong> returns TRUE
+      while <strong>ST_Overlaps</strong> returns FALSE?
+    </p>
+
+    <p>
+      Explain why these spatial predicates
+      can produce different results.
+    </p>
+
+  </div>
+
+  <p style="font-size:13px;color:#718696;">
+    Formative Learning | Suggested Duration: 15 minutes
+  </p>
+
+</div>
+
+<!-- INTERACTIVE LAB 03.1 - END -->
+  
 <button class="primary" onclick="openTab(3)">Study handwritten notes →</button></section>
 <section class="panel" id="tab3"><h2>03 · Learn</h2><p class="lead">Sixteen handwritten study-note pages from your supplied Module 03 materials. Select any page to enlarge it.</p><div class="notegrid"><button class="note" onclick="showNote(1)"><img loading="lazy" src="assets/note-01.webp" alt="Handwritten note page 1"><span><b>Page 01</b> · From Design to Queries</span></button><button class="note" onclick="showNote(2)"><img loading="lazy" src="assets/note-02.webp" alt="Handwritten note page 2"><span><b>Page 02</b> · Connect and Inspect</span></button><button class="note" onclick="showNote(3)"><img loading="lazy" src="assets/note-03.webp" alt="Handwritten note page 3"><span><b>Page 03</b> · SQL Refresher</span></button><button class="note" onclick="showNote(4)"><img loading="lazy" src="assets/note-04.webp" alt="Handwritten note page 4"><span><b>Page 04</b> · Within and Contains</span></button><button class="note" onclick="showNote(5)"><img loading="lazy" src="assets/note-05.webp" alt="Handwritten note page 5"><span><b>Page 05</b> · Intersect, Touch and Overlap</span></button><button class="note" onclick="showNote(6)"><img loading="lazy" src="assets/note-06.webp" alt="Handwritten note page 6"><span><b>Page 06</b> · Distance and Proximity</span></button><button class="note" onclick="showNote(7)"><img loading="lazy" src="assets/note-07.webp" alt="Handwritten note page 7"><span><b>Page 07</b> · Geometry Measurement</span></button><button class="note" onclick="showNote(8)"><img loading="lazy" src="assets/note-08.webp" alt="Handwritten note page 8"><span><b>Page 08</b> · Question-led Analysis</span></button><button class="note" onclick="showNote(9)"><img loading="lazy" src="assets/note-09.webp" alt="Handwritten note page 9"><span><b>Page 09</b> · Spatial Joins</span></button><button class="note" onclick="showNote(10)"><img loading="lazy" src="assets/note-10.webp" alt="Handwritten note page 10"><span><b>Page 10</b> · Spatial Overlay</span></button><button class="note" onclick="showNote(11)"><img loading="lazy" src="assets/note-11.webp" alt="Handwritten note page 11"><span><b>Page 11</b> · Flood Susceptibility</span></button><button class="note" onclick="showNote(12)"><img loading="lazy" src="assets/note-12.webp" alt="Handwritten note page 12"><span><b>Page 12</b> · Service Accessibility</span></button><button class="note" onclick="showNote(13)"><img loading="lazy" src="assets/note-13.webp" alt="Handwritten note page 13"><span><b>Page 13</b> · Function Decision Guide</span></button><button class="note" onclick="showNote(14)"><img loading="lazy" src="assets/note-14.webp" alt="Handwritten note page 14"><span><b>Page 14</b> · Question to Query</span></button><button class="note" onclick="showNote(15)"><img loading="lazy" src="assets/note-15.webp" alt="Handwritten note page 15"><span><b>Page 15</b> · Real-world Challenge</span></button><button class="note" onclick="showNote(16)"><img loading="lazy" src="assets/note-16.webp" alt="Handwritten note page 16"><span><b>Page 16</b> · Review and Transition</span></button></div>
 <p class="hint">Suggested order: pages 01–03 for SQL foundations; 04–07 for spatial functions; 08–10 for analysis and joins; 11–15 for real-world applications; 16 for review.</p></section>
