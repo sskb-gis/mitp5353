@@ -767,8 +767,143 @@ margin:25px 0;">
 <h3>Your query design canvas</h3><label>1. Spatial question</label><textarea id="applyQuestion" placeholder="Write the real-world question..."></textarea><label>2. Tables, attributes, geometries and function</label><textarea id="applyDesign" placeholder="Identify the datasets and explain your choice..."></textarea><label>3. SQL query and interpretation</label><textarea id="applySQL" placeholder="SELECT ..."></textarea><p><button class="secondary" onclick="copyWork()">Copy my response</button></p></section>
 <section class="panel" id="tab7"><h2>07 · Check</h2><p class="lead">Five formative questions. Choose one answer for each and submit for immediate feedback.</p><div id="quiz"></div><p><button class="primary" onclick="gradeQuiz()">Check my answers</button> <button class="secondary" onclick="resetQuiz()">Try again</button></p><div id="quizResult" role="status"></div></section>
 <section class="panel" id="tab8"><h2>08 · Reflect</h2><p class="lead">Reflect on what you can now do, and prepare for Module 04 — Performance & Integration.</p>
-<div class="card"><h3>Completion checklist</h3><div id="checklist"></div></div>
-<div class="card"><h3>Exit ticket</h3><p>Which spatial SQL function is most useful for your research or professional work? Explain your choice and identify one limitation or assumption.</p><textarea id="reflection" placeholder="I would use ... because ... One assumption is ..."></textarea><p><button class="secondary" onclick="copyReflection()">Copy reflection</button></p></div>
+<!-- ENHANCED COMPLETION CHECKLIST - START -->
+
+<div class="card" style="padding:20px;">
+
+  <div style="background:linear-gradient(110deg,#122d53,#1764a6);
+  color:white;padding:22px;border-radius:12px;">
+
+    <small>MITP5353 · MODULE 03</small>
+
+    <h2 style="color:white;margin:8px 0;">
+      My Learning Journey
+    </h2>
+
+    <p style="margin:0;color:#e2f1ff;">
+      Track your progress towards mastering Spatial SQL.
+    </p>
+
+  </div>
+
+  <!-- PROGRESS STATISTICS -->
+
+  <div style="display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;margin:20px 0;text-align:center;">
+
+    <div style="background:#eaf5ff;
+    padding:15px;border-radius:10px;">
+
+      <small>Progress</small>
+
+      <div id="progressPercent"
+      style="font-size:28px;font-weight:bold;color:#1765b4;">
+        0%
+      </div>
+
+    </div>
+
+    <div style="background:#eef8f0;
+    padding:15px;border-radius:10px;">
+
+      <small>Completed</small>
+
+      <div id="completedTasks"
+      style="font-size:28px;font-weight:bold;color:#247247;">
+        0
+      </div>
+
+    </div>
+
+    <div style="background:#fff3cf;
+    padding:15px;border-radius:10px;">
+
+      <small>Remaining</small>
+
+      <div id="remainingTasks"
+      style="font-size:28px;font-weight:bold;color:#9a6800;">
+        14
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PROGRESS BAR -->
+
+  <div role="progressbar"
+  id="learningProgress"
+  aria-label="Module completion"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="0"
+  style="background:#dce7f0;
+  height:14px;border-radius:20px;
+  overflow:hidden;margin-bottom:20px;">
+
+    <div id="progressBar"
+    style="background:#247247;
+    width:0%;height:100%;
+    transition:width 0.4s ease;">
+    </div>
+
+  </div>
+
+  <!-- DYNAMIC CHECKLIST -->
+
+  <div id="checklist"></div>
+
+  <!-- MOTIVATIONAL FEEDBACK -->
+
+  <div id="progressMessage"
+  role="status"
+  style="background:#eaf5ff;
+  padding:16px;border-radius:10px;
+  margin-top:20px;">
+  </div>
+
+  <!-- COMPLETION MESSAGE -->
+
+  <div id="completionMessage"
+  hidden
+  style="background:#eef8f0;
+  border:2px solid #247247;
+  border-radius:14px;
+  padding:25px;text-align:center;
+  margin-top:20px;">
+
+    <div style="font-size:55px;">🏆</div>
+
+    <h2 style="color:#247247;">
+      Congratulations!
+    </h2>
+
+    <h3>Module 03 Learning Journey Completed</h3>
+
+    <p style="margin:auto;">
+      You have completed all 14 learning activities
+      and are ready to proceed to Module 04 —
+      Performance &amp; Integration.
+    </p>
+
+  </div>
+
+  <p style="font-size:13px;color:#718696;">
+    Your checklist progress is saved automatically
+    in this browser when local storage is available.
+    This checklist is for self-monitoring and is not
+    a graded assessment.
+  </p>
+
+  <button class="secondary"
+  onclick="resetLearningProgress()">
+    ↻ Reset Learning Progress
+  </button>
+
+</div>
+
+<!-- ENHANCED COMPLETION CHECKLIST - END --><div class="card"><h3>Exit ticket</h3><p>Which spatial SQL function is most useful for your research or professional work? Explain your choice and identify one limitation or assumption.</p><textarea id="reflection" placeholder="I would use ... because ... One assumption is ..."></textarea><p><button class="secondary" onclick="copyReflection()">Copy reflection</button></p></div>
 <div class="success"><b>Next:</b> Module 04 — Performance & Integration. Explore spatial indexes, query optimisation and integration of spatial data with larger systems.</div></section>
 </main></div><dialog id="viewer"><div class="actions"><strong id="noteTitle">Handwritten note</strong><button class="secondary" onclick="document.getElementById('viewer').close()">Close ×</button></div><img id="noteLarge" alt="Enlarged handwritten study note"><div class="actions"><button class="secondary" onclick="shiftNote(-1)">← Previous</button><button class="secondary" onclick="shiftNote(1)">Next →</button></div></dialog>
 <footer>MITP5353 Spatial Database · Module 03 · Self-instructional HTML5 package</footer>
