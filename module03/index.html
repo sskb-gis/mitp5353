@@ -36,7 +36,6 @@ footer{text-align:center;color:#63778a;padding:24px}
 <div class="shell"><aside aria-label="Module navigation"><button class="navbtn" data-tab="0" onclick="openTab(0)"><small>00</small> Start Here</button><button class="navbtn" data-tab="1" onclick="openTab(1)"><small>01</small> Connect</button><button class="navbtn" data-tab="2" onclick="openTab(2)"><small>02</small> Explore</button><button class="navbtn" data-tab="3" onclick="openTab(3)"><small>03</small> Learn</button><button class="navbtn" data-tab="4" onclick="openTab(4)"><small>04</small> Watch & Explain</button><button class="navbtn" data-tab="5" onclick="openTab(5)"><small>05</small> Guided Practice</button><button class="navbtn" data-tab="6" onclick="openTab(6)"><small>06</small> Apply</button><button class="navbtn" data-tab="7" onclick="openTab(7)"><small>07</small> Check</button><button class="navbtn" data-tab="8" onclick="openTab(8)"><small>08</small> Reflect</button></aside><main>
 <section class="panel active" id="tab0"><h2>00 · Start Here</h2><p class="lead">Welcome back. In Module 02, you designed a spatial database. In Module 03, you will ask questions about location and answer them using SQL and PostGIS.</p>
 <div class="grid"><div class="card"><h3>Learning outcomes</h3><p>Construct SQL queries that retrieve, filter, measure and relate spatial data; interpret query outputs; and justify the spatial function selected for a real-world problem.</p></div><div class="card">
-<div class="card">
   <h3>Learning Environment</h3>
 
   <p>
@@ -54,7 +53,7 @@ footer{text-align:center;color:#63778a;padding:24px}
     <strong>Practical 03 — Spatial SQL Implementation</strong>
     on the ULearn course page.
   </p>
-</div>  <p>PostgreSQL + PostGIS, QGIS DB Manager, and the synthetic campus dataset supplied with this package.</p></div><div class="card"><h3>Learning pattern</h3><p>Connect → Explore → Learn → Watch & Explain → Practice → Apply → Check → Reflect.</p></div></div>
+</div><div class="card"><h3>Learning pattern</h3><p>Connect → Explore → Learn → Watch & Explain → Guided Practice → Apply → Check → Reflect.</p></div></div>
 <h3>Before you begin</h3>
 
 <p>
@@ -93,7 +92,7 @@ footer{text-align:center;color:#63778a;padding:24px}
   </p>
 </div>
   
-<p>Review the five tables from Module 02: <code>campus</code>, <code>building</code>, <code>bus_stop</code>, <code>road</code> and <code>parking_area</code>. The included practice database is synthetic; its coordinates are illustrative.</p>
+<p>The campus practice database is synthetic; its coordinates are illustrative.</p>
 <div class="hint"><b>Important:</b> The lecture notes illustrate additional tables such as <code>zone</code>, <code>flood_zone</code>, <code>park</code> and <code>residential</code>. Those examples are conceptual extensions, not tables in the starter dataset.</div><p><button class="primary" onclick="openTab(1)">Begin: Connect →</button></p></section>
 <section class="panel" id="tab1"><h2>01 · Connect</h2><p class="lead">From design to inquiry: a database becomes useful when it can answer meaningful spatial questions.</p>
 <div class="card"><h3>Think first</h3><p>A student asks: “Which buildings are within 300 metres of a bus stop?” What information is needed before you write SQL?</p><label for="connectAnswer">Your initial response</label><textarea id="connectAnswer" placeholder="Identify the tables, geometry columns, relationship and distance units..."></textarea><p><button class="secondary" onclick="reveal('connectReveal')">Reveal a suggested approach</button></p><div id="connectReveal" hidden class="success">Use <b>building</b> and <b>bus_stop</b>, compare <b>geom</b> columns, use <b>ST_DWithin</b> with distance 300, and confirm both geometries use a suitable projected CRS with metre units.</div></div>
@@ -456,68 +455,13 @@ margin:25px 0;">
   </div>
 
  <!-- CONNECTION TO PRACTICAL 03 -->
-
 <div class="success">
-
-  <h4>🔗 Prepare for Actual Implementation</h4>
-
-  <p>
-    Complete all five debugging challenges
-    and download your corrected SQL statements.
-  </p>
-
-  <p>
-    Review the differences between the original
-    faulty queries and the corrected queries.
-  </p>
-
-  <p>
-    Keep the corrected SQL file for reference
-    during Practical 03.
-  </p>
-
-  <p>
-    Actual SQL execution, spatial visualisation
-    and result validation will be conducted
-    separately using PostgreSQL/PostGIS and QGIS.
-  </p>
-
-  <p style="font-size:13px;">
-    This activity validates predefined learning
-    responses and does not execute SQL against
-    a live PostgreSQL database.
-  </p>
-
+  <h4>🔗 From Learning to Implementation</h4>
+  <p>Complete all three SQL Builder challenges. Save your successfully constructed SQL queries for reference.</p>
+  <p>Predict the expected spatial results and explain why each selected spatial function is appropriate.</p>
+  <p>Actual SQL execution and validation will be conducted separately in Practical 03 on ULearn.</p>
+  <p style="font-size:13px;">This activity validates query construction and does not execute SQL against a live database.</p>
 </div>
-
-  <div style="background:#eef8f0;
-  border-left:5px solid #247247;
-  border-radius:8px;
-  padding:16px;
-  margin-top:15px;">
-
-    <h4 style="color:#247247;margin-top:0;">
-      🔗 Connect to Your Spatial Database
-    </h4>
-
-    <p>
-      Copy your successfully constructed SQL queries
-      and execute them in pgAdmin 4 using the
-      mitp5353_campus database.
-    </p>
-
-    <p>
-      Compare the actual query results with your
-      expected spatial outcomes.
-    </p>
-
-    <p style="font-size:13px;">
-      Note: This interactive activity validates query
-      construction. It does not execute queries against
-      a live PostgreSQL database.
-    </p>
-
-  </div>
 
   <p style="font-size:13px;color:#718696;">
     Formative Learning | Suggested Duration: 20 minutes
@@ -526,6 +470,7 @@ margin:25px 0;">
 </div>
 
 <!-- INTERACTIVE LAB 03.2 - END -->
+<button class="primary" onclick="openTab(4)">Continue to Watch &amp; Explain →</button>
 
 </section>
 <section class="panel" id="tab4"><h2>04 · Watch & Explain</h2><p class="lead">
@@ -705,35 +650,12 @@ margin:25px 0;">
   </div>
 
  <!-- CONNECTION TO PRACTICAL 03 -->
-
 <div class="success">
-
-  <h4>🔗 From Learning to Implementation</h4>
-
-  <p>
-    Save or copy your successfully constructed
-    SQL queries for future reference.
-  </p>
-
-  <p>
-    Predict the expected spatial results and
-    explain why the selected spatial function
-    is appropriate.
-  </p>
-
-  <p>
-    You will execute and validate applicable
-    SQL queries during
-    <strong>Practical 03 — Spatial SQL Implementation</strong>
-    on ULearn.
-  </p>
-
-  <p style="font-size:13px;">
-    This interactive activity validates query
-    construction. It does not execute queries
-    against a live PostgreSQL database.
-  </p>
-
+  <h4>🔗 From Simulation to Implementation</h4>
+  <p>Experiment with different distance thresholds and observe the generated SQL and accessibility results.</p>
+  <p>Explain how distance affects the number of accessible buildings. Save one generated query for Practical 03.</p>
+  <p>Actual accessibility analysis using PostGIS and QGIS will be conducted separately in Practical 03 on ULearn.</p>
+  <p style="font-size:13px;">This simulator uses illustrative geometries and minimum straight-line distances, not walking routes or a live database.</p>
 </div>
 
   <p style="font-size:13px;color:#718696;">
@@ -743,6 +665,7 @@ margin:25px 0;">
 </div>
 
 <!-- INTERACTIVE LAB 03.3 - END -->
+<button class="primary" onclick="openTab(5)">Continue to Guided Practice →</button>
 </section>  
 <section class="panel" id="tab5">
 
@@ -969,93 +892,21 @@ margin:25px 0;">
       </li>
 
       <li>
-        How can you validate spatial query results
-        using QGIS?
+        How could you validate spatial query results
+        using QGIS during Practical 03?
       </li>
     </ol>
 
   </div>
 
 <!-- CONNECTION TO PRACTICAL 03 -->
-
 <div class="success">
-
-  <h4>🔗 From Simulation to Implementation</h4>
-
-  <p>
-    Experiment with different distance thresholds
-    using the Campus Accessibility Simulator.
-  </p>
-
-  <p>
-    Observe the generated SQL queries and explain
-    how changes in distance affect the number
-    of accessible buildings.
-  </p>
-
-  <p>
-    Save one generated SQL query for reference
-    during Practical 03.
-  </p>
-
-  <p>
-    Actual accessibility analysis using PostGIS
-    and QGIS will be conducted in the separate
-    practical activity on ULearn.
-  </p>
-
-  <p style="font-size:13px;">
-    This simulator uses illustrative geometries
-    and minimum straight-line distances.
-    It does not calculate actual walking routes
-    or connect to a live spatial database.
-  </p>
-
+  <h4>🔗 Prepare for Actual Implementation</h4>
+  <p>Complete all five debugging challenges and download your corrected SQL statements.</p>
+  <p>Review the faulty and corrected queries and keep the SQL file for Practical 03.</p>
+  <p>Actual SQL execution, visualisation and validation will be conducted separately in Practical 03 using PostgreSQL/PostGIS and QGIS.</p>
+  <p style="font-size:13px;">Level 5 uses a hypothetical EPSG:4326 dataset; the campus database uses EPSG:3375. Verify the CRS before transforming. This activity does not execute SQL against a live database.</p>
 </div>
-  <div style="background:#eef8f0;
-  border-left:5px solid #247247;
-  border-radius:8px;
-  padding:16px;
-  margin-top:15px;">
-
-    <h4 style="color:#247247;margin-top:0;">
-      🔗 Connect to Your Spatial Database
-    </h4>
-
-    <p>
-      Download your corrected SQL statements after
-      completing all five debugging challenges.
-    </p>
-
-    <p>
-      Execute the applicable queries in pgAdmin 4
-      using the mitp5353_campus database.
-    </p>
-
-    <p>
-      Inspect the query results and visualise the
-      relevant spatial features in QGIS.
-    </p>
-
-    <p>
-      Explain how you verified that the corrected
-      queries produced meaningful spatial results.
-    </p>
-
-    <p style="font-size:13px;">
-      Note: Level 5 uses a hypothetical EPSG:4326
-      dataset. The supplied campus database already
-      uses EPSG:3375. Check the CRS before applying
-      any coordinate transformation.
-    </p>
-
-    <p style="font-size:13px;">
-      This activity validates predefined learning
-      responses and does not execute SQL against
-      a live PostgreSQL database.
-    </p>
-
-  </div>
 
   <p style="font-size:13px;color:#718696;">
     Formative Learning | Suggested Duration: 25–30 minutes
@@ -1141,7 +992,7 @@ margin:25px 0;">
   
 <h3>Your query design canvas</h3><label>1. Spatial question</label><textarea id="applyQuestion" placeholder="Write the real-world question..."></textarea><label>2. Tables, attributes, geometries and function</label><textarea id="applyDesign" placeholder="Identify the datasets and explain your choice..."></textarea><label>3. SQL query and interpretation</label><textarea id="applySQL" placeholder="SELECT ..."></textarea><p><button class="secondary" onclick="copyWork()">Copy my response</button></p></section>
 <section class="panel" id="tab7"><h2>07 · Check</h2><p class="lead">Five formative questions. Choose one answer for each and submit for immediate feedback.</p><div id="quiz"></div><p><button class="primary" onclick="gradeQuiz()">Check my answers</button> <button class="secondary" onclick="resetQuiz()">Try again</button></p><div id="quizResult" role="status"></div></section>
-<section class="panel" id="tab8"><h2>08 · Reflect</h2><p class="lead">Reflect on what you can now do, and prepare for Module 04 — Performance & Integration.</p>
+<section class="panel" id="tab8"><h2>08 · Reflect</h2><p class="lead">Reflect on your understanding of spatial SQL, review your learning progress and prepare for Practical 03 — Spatial SQL Implementation.</p>
 <!-- ENHANCED COMPLETION CHECKLIST - START -->
 
 <div class="card" style="padding:20px;">
@@ -1278,6 +1129,7 @@ margin:25px 0;">
 
 </div>
 
+</div>
 <!-- ENHANCED COMPLETION CHECKLIST - END --><div class="card"><h3>Exit ticket</h3><p>Which spatial SQL function is most useful for your research or professional work? Explain your choice and identify one limitation or assumption.</p><textarea id="reflection" placeholder="I would use ... because ... One assumption is ..."></textarea><p><button class="secondary" onclick="copyReflection()">Copy reflection</button></p></div>
 <div class="success">
 
@@ -1350,7 +1202,7 @@ B:[
 ROUND(ST_Distance(b.geom,s.geom)::numeric,1) AS distance_m
 FROM building b, bus_stop s
 WHERE ST_DWithin(b.geom,s.geom,300);`],
-['3 · Execute in QGIS','Open QGIS → Database → DB Manager → PostgreSQL → SQL Window. Paste the query and execute. This is a guide, not a live connection.'],
+['3 · Understand execution in QGIS','During Practical 03, the SQL query can be executed through a PostgreSQL connection in QGIS. For now, review the query and predict its output. No software is required.'],
 ['4 · Map the result','To map results, also SELECT a unique feature ID and a geometry column (for example b.geom), then use Load as New Layer.'],
 ['5 · Explain the result','Check returned names, geometry positions and distance values. Explain whether the distance measures building polygons to bus-stop points or centroids.']
 ]};
