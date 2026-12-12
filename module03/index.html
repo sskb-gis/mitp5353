@@ -1254,23 +1254,23 @@ margin:25px 0;">
       Congratulations!
     </h2>
 
-    <h3>Module 03 Learning Journey Completed</h3>
+  <h3>Interactive Learning Hub Completed</h3>
 
-    <p style="margin:auto;">
-      You have completed all 14 learning activities
-      and are ready to proceed to Module 04 —
-      Performance &amp; Integration.
-    </p>
+<p style="margin:auto;">
+  Congratulations! You have completed all
+  14 browser-based learning activities.
+</p>
 
-  </div>
+<p>
+  You are now ready to apply your spatial SQL
+  knowledge in Practical 03 —
+  Spatial SQL Implementation.
+</p>
 
-  <p style="font-size:13px;color:#718696;">
-    Your checklist progress is saved automatically
-    in this browser when local storage is available.
-    This checklist is for self-monitoring and is not
-    a graded assessment.
-  </p>
-
+<p>
+  Return to the Module 03 section on ULearn
+  to access the hands-on practical guide.
+</p>
   <button class="secondary"
   onclick="resetLearningProgress()">
     ↻ Reset Learning Progress
@@ -1279,7 +1279,51 @@ margin:25px 0;">
 </div>
 
 <!-- ENHANCED COMPLETION CHECKLIST - END --><div class="card"><h3>Exit ticket</h3><p>Which spatial SQL function is most useful for your research or professional work? Explain your choice and identify one limitation or assumption.</p><textarea id="reflection" placeholder="I would use ... because ... One assumption is ..."></textarea><p><button class="secondary" onclick="copyReflection()">Copy reflection</button></p></div>
-<div class="success"><b>Next:</b> Module 04 — Performance & Integration. Explore spatial indexes, query optimisation and integration of spatial data with larger systems.</div></section>
+<div class="success">
+
+  <h3>💻 Next Step — Practical 03</h3>
+
+  <p>
+    You have explored spatial relationships,
+    constructed spatial SQL queries, interpreted
+    simulated spatial results and diagnosed
+    common query errors.
+  </p>
+
+  <p>
+    Now apply your knowledge using a real
+    spatial database.
+  </p>
+
+  <h4>
+    Practical 03 — Spatial SQL Implementation
+  </h4>
+
+  <p>Required software:</p>
+
+  <ul>
+    <li>PostgreSQL and PostGIS</li>
+    <li>pgAdmin 4</li>
+    <li>QGIS</li>
+  </ul>
+
+  <p>
+    Return to the ULearn course page and open
+    the dedicated Practical 03 resource.
+  </p>
+
+  <hr>
+
+  <h4>After completing Practical 03</h4>
+
+  <p>
+    Proceed to Module 04 —
+    Performance &amp; Integration, where you
+    will explore spatial indexes, query
+    optimisation and spatial data integration.
+  </p>
+
+</div></section>
 </main></div><dialog id="viewer"><div class="actions"><strong id="noteTitle">Handwritten note</strong><button class="secondary" onclick="document.getElementById('viewer').close()">Close ×</button></div><img id="noteLarge" alt="Enlarged handwritten study note"><div class="actions"><button class="secondary" onclick="shiftNote(-1)">← Previous</button><button class="secondary" onclick="shiftNote(1)">Next →</button></div></dialog>
 <footer>MITP5353 Spatial Database · Module 03 · Self-instructional HTML5 package</footer>
 <script>
@@ -1335,7 +1379,7 @@ const learningGroups = [
     title: "01 | Connect",
     icon: "🔗",
     items: [
-      "Identify the tables, geometry columns and spatial relationships required."
+      "Identify the tables, geometries and spatial relationships required."
     ]
   },
 
@@ -1343,7 +1387,7 @@ const learningGroups = [
     title: "02 | Explore",
     icon: "🔍",
     items: [
-      "Inspect the campus spatial database.",
+      "Review the five campus spatial tables.",
       "Complete Lab 03.1 — Spatial Relationship Playground."
     ]
   },
@@ -1367,13 +1411,13 @@ const learningGroups = [
   },
 
   {
-    title: "05 | Practice",
-    icon: "💻",
+    title: "05 | Guided Practice",
+    icon: "🎮",
     items: [
-      "Complete the four practical SQL exercises.",
       "Complete Lab 03.4 — Spatial SQL Debugger.",
-      "Execute applicable queries in PostgreSQL/PostGIS.",
-      "Visualise spatial query results in QGIS."
+      "Review the debugging feedback.",
+      "Download the corrected SQL statements.",
+      "Explain the difference between syntax, logical and spatial errors."
     ]
   },
 
@@ -1381,7 +1425,7 @@ const learningGroups = [
     title: "06 | Apply",
     icon: "🎯",
     items: [
-      "Complete one case study using the query design canvas."
+      "Complete one conceptual case study using the query design canvas."
     ]
   },
 
@@ -1404,7 +1448,7 @@ const learningGroups = [
 ];
 
 const progressStorageKey =
-  "MITP5353_Module03_LearningProgress_v2";
+  "MITP5353_Module03_LearningProgress_v3";
 
 const totalLearningTasks = learningGroups.reduce(
   (total, group) => total + group.items.length, 0
