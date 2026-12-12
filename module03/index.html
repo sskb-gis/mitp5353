@@ -950,8 +950,356 @@ function renderQuiz(){document.getElementById('quiz').innerHTML=questions.map((q
 function gradeQuiz(){let score=0;let out=[];questions.forEach((q,i)=>{let el=document.querySelector('input[name=q'+i+']:checked');if(el&&Number(el.value)===q.correct)score++;else out.push('Question '+(i+1)+': '+q.why)});document.getElementById('quizResult').innerHTML='<div class="card '+(score===5?'success':'hint')+'"><b>Score: '+score+'/5</b><p>'+out.join('<br>')+'</p></div>';}
 function resetQuiz(){renderQuiz();document.getElementById('quizResult').innerHTML='';}
 renderQuiz();
-const tasks=['Review the 16 handwritten pages','Complete Demonstrations A and B','Run at least three SQL queries','Visualise a spatial result in QGIS','Complete the formative quiz','Write the exit reflection'];
-document.getElementById('checklist').innerHTML=tasks.map((x,i)=>'<label class="task" style="display:block"><input type="checkbox" id="done'+i+'"> '+x+'</label>').join('');
+// ==========================================
+// MODULE 03 - LEARNING PROGRESS TRACKER
+// ==========================================
+
+const learningGroups = [
+
+  {
+    title: "01 | Connect",
+    icon: "🔗",
+    items: [
+      "Identify the tables, geometry columns and spatial relationships required."
+    ]
+  },
+
+  {
+    title: "02 | Explore",
+    icon: "🔍",
+    items: [
+      "Inspect the campus spatial database.",
+      "Complete Lab 03.1 — Spatial Relationship Playground."
+    ]
+  },
+
+  {
+    title: "03 | Learn",
+    icon: "📚",
+    items: [
+      "Review all 16 handwritten study-note pages.",
+      "Complete Lab 03.2 — Spatial SQL Builder."
+    ]
+  },
+
+  {
+    title: "04 | Watch & Explain",
+    icon: "🎬",
+    items: [
+      "Complete guided Demonstrations A and B.",
+      "Complete Lab 03.3 — Campus Accessibility Simulator."
+    ]
+  },
+
+  {
+    title: "05 | Practice",
+    icon: "💻",
+    items: [
+      "Complete the four practical SQL exercises.",
+      "Complete Lab 03.4 — Spatial SQL Debugger.",
+      "Execute applicable queries in PostgreSQL/PostGIS.",
+      "Visualise spatial query results in QGIS."
+    ]
+  },
+
+  {
+    title: "06 | Apply",
+    icon: "🎯",
+    items: [
+      "Complete one case study using the query design canvas."
+    ]
+  },
+
+  {
+    title: "07 | Check",
+    icon: "✅",
+    items: [
+      "Complete the formative knowledge quiz."
+    ]
+  },
+
+  {
+    title: "08 | Reflect",
+    icon: "💡",
+    items: [
+      "Complete the exit ticket and learning reflection."
+    ]
+  }
+
+];
+
+const progressStorageKey =
+  "MITP5353_Module03_LearningProgress_v2";
+
+const totalLearningTasks = learningGroups.reduce(
+  (total, group) => total + group.items.length, 0
+);
+
+let learningProgress = {};
+
+// Restore saved progress
+
+try {
+
+  learningProgress = JSON.parse(
+    localStorage.getItem(progressStorageKey) || "{}"
+  ) || {};
+
+} catch (error) {
+
+  learningProgress = {};
+
+}
+
+
+// Generate the checklist
+
+function renderLearningChecklist() {
+
+  const container = document.getElementById("checklist");
+
+  container.innerHTML = learningGroups.map(
+    (group, groupIndex) => {
+
+      const completed = group.items.filter(
+        (item, itemIndex) =>
+          learningProgress[groupIndex + "-" + itemIndex]
+      ).length;
+
+      const groupComplete =
+        completed === group.items.length;
+
+      return `
+
+        <div style="
+          border:1px solid ${groupComplete ? "#a8d5b5" : "#dce7f0"};
+          border-radius:10px;
+          margin:12px 0;
+          overflow:hidden;
+        ">
+
+          <div style="
+            background:${groupComplete ? "#eef8f0" : "#eaf5ff"};
+            padding:12px 15px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:8px;
+          ">
+
+            <strong>
+              ${group.icon} ${group.title}
+            </strong>
+
+            <small>
+              ${completed}/${group.items.length}
+              ${groupComplete ? " ✓" : ""}
+            </small>
+
+          </div>
+
+          <div style="padding:8px 15px;">
+
+            ${group.items.map((item, itemIndex) => {
+
+              const key = groupIndex + "-" + itemIndex;
+
+              const checked =
+                learningProgress[key] === true;
+
+              return `
+
+                <label style="
+                  display:flex;
+                  align-items:flex-start;
+                  gap:8px;
+                  padding:10px 0;
+                  cursor:pointer;
+                  border-bottom:1px solid #edf2f6;
+                  color:${checked ? "#247247" : "#172f49"};
+                  text-decoration:${checked ? "line-through" : "none"};
+                ">
+
+                  <input
+                    type="checkbox"
+                    ${checked ? "checked" : ""}
+                    onchange="updateLearningTask(
+                      '${key}', this.checked
+                    )"
+                  >
+
+                  <span>${item}</span>
+
+                </label>
+
+              `;
+
+            }).join("")}
+
+          </div>
+
+        </div>
+
+      `;
+
+    }
+  ).join("");
+
+  updateLearningStatistics();
+
+}
+
+
+// Update a learning activity
+
+function updateLearningTask(key, checked) {
+
+  learningProgress[key] = checked;
+
+  try {
+
+    localStorage.setItem(
+      progressStorageKey,
+      JSON.stringify(learningProgress)
+    );
+
+  } catch (error) {
+
+    console.warn("Progress storage unavailable.");
+
+  }
+
+  renderLearningChecklist();
+
+  // Restore keyboard focus after rendering.
+  const inputs = document.querySelectorAll(
+    "#checklist input[type='checkbox']"
+  );
+
+  const parts = key.split("-").map(Number);
+
+  const index = learningGroups
+    .slice(0, parts[0])
+    .reduce((sum, group) => sum + group.items.length, 0)
+    + parts[1];
+
+  if (inputs[index]) {
+    inputs[index].focus({preventScroll:true});
+  }
+
+}
+
+
+// Calculate and display progress
+
+function updateLearningStatistics() {
+
+  const completed = learningGroups.reduce(
+    (sum, group, groupIndex) =>
+      sum + group.items.filter(
+        (item, itemIndex) =>
+          learningProgress[groupIndex + "-" + itemIndex] === true
+      ).length,
+    0
+  );
+
+  const percentage = Math.round(
+    completed / totalLearningTasks * 100
+  );
+
+  document.getElementById("progressPercent")
+    .textContent = percentage + "%";
+
+  document.getElementById("completedTasks")
+    .textContent = completed;
+
+  document.getElementById("remainingTasks")
+    .textContent = totalLearningTasks - completed;
+
+  document.getElementById("progressBar")
+    .style.width = percentage + "%";
+
+  document.getElementById("learningProgress")
+    .setAttribute("aria-valuenow", percentage);
+
+
+  // Motivational feedback
+
+  let message = "";
+
+  if (percentage === 0) {
+
+    message =
+      "Begin your learning journey by completing the activities above.";
+
+  } else if (percentage < 50) {
+
+    message =
+      "Good progress! Continue exploring and practising spatial SQL.";
+
+  } else if (percentage < 80) {
+
+    message =
+      "Well done! You are more than halfway through the module.";
+
+  } else if (percentage < 100) {
+
+    message =
+      "Almost there! Complete the remaining learning activities.";
+
+  } else {
+
+    message =
+      "Excellent work! You have completed the Module 03 learning checklist.";
+
+  }
+
+  document.getElementById("progressMessage")
+    .textContent = message;
+
+  document.getElementById("completionMessage")
+    .hidden = percentage !== 100;
+
+}
+
+
+// Reset learning progress
+
+function resetLearningProgress() {
+
+  if (!confirm(
+    "Are you sure you want to reset your Module 03 learning progress?"
+  )) {
+
+    return;
+
+  }
+
+  learningProgress = {};
+
+  try {
+
+    localStorage.removeItem(progressStorageKey);
+
+  } catch (error) {
+
+    console.warn("Progress storage unavailable.");
+
+  }
+
+  renderLearningChecklist();
+
+}
+
+
+// Initialise the learning checklist
+
+renderLearningChecklist();
+
+// ==========================================
+// END OF LEARNING PROGRESS TRACKER
+// ==========================================
+
 function copyWork(){const s=['Question:',document.getElementById('applyQuestion').value,'Design:',document.getElementById('applyDesign').value,'SQL and interpretation:',document.getElementById('applySQL').value].join('\n');navigator.clipboard?.writeText(s).then(()=>alert('Response copied.')).catch(()=>prompt('Copy your response:',s));}
 function copyReflection(){const s=document.getElementById('reflection').value;navigator.clipboard?.writeText(s).then(()=>alert('Reflection copied.')).catch(()=>prompt('Copy:',s));}
 </script></body></html>
